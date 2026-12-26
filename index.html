@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fadenlauf – Mantel und Strick aus Wolle | Konzept-Demo von AKRK Webs</title>
+<meta name="description" content="Konzept-Demo: ein Modegeschäft als Website mit fünf Szenen, die sich beim Scrollen bewegen, und einem Mantel in 3D zum Drehen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#bfc6bd">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-tone="ink">
+<a class="skip" href="#mantel">Direkt zum Mantel</a>
+
+<header class="top">
+  <a class="brand" href="#film" aria-label="Fadenlauf, zum Anfang">Fadenlauf</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#mantel">Mantel</a>
+    <a href="#kollektion">Kollektion</a>
+  </nav>
+  <button class="bag" type="button" data-open-bag>Warenkorb <span data-count>0</span></button>
+</header>
+
+<main>
+<section id="film" class="film" aria-label="Der Mantel in fünf Szenen">
+  <div class="stage">
+    <div class="picture" aria-hidden="true"></div>
+
+    <div class="scenes">
+      <article class="scene s1" data-scene="0">
+        <h1>Der rote Walkmantel</h1>
+        <p>Gewalkte Schurwolle, sechs Hornknöpfe, zwei große Taschen. Für Nebel, Niesel und Montagmorgen.</p>
+        <a class="btn" href="#mantel">Mantel ansehen</a>
+      </article>
+      <article class="scene s2" data-scene="1">
+        <h2>Aus Garn wird Walk</h2>
+        <p>Beim Walken verfilzt die Wolle. Das Tuch wird dicht, und der Wind bleibt draußen.</p>
+      </article>
+      <article class="scene s3" data-scene="2">
+        <h2>Rot wie der Wald im Oktober</h2>
+        <p>Die Farbe heißt Vogelbeere. Es gibt den Mantel auch in Tanne und Schiefer.</p>
+      </article>
+      <article class="scene s4" data-scene="3">
+        <h2>Niesel macht ihm nichts</h2>
+        <p>Wolle nimmt Feuchtigkeit nur langsam auf und wärmt auch dann noch. Bei Wolkenbruch nehmen Sie trotzdem einen Schirm.</p>
+      </article>
+      <article class="scene s5" data-scene="4">
+        <h2>Alles hängt im Laden</h2>
+        <p>Tippen Sie an, was Sie sich ansehen möchten.</p>
+      </article>
+    </div>
+
+    <div class="spots" aria-label="Kleidungsstücke im Laden">
+      <a class="spot" href="#pullover" data-x=".262" data-y=".40"><span>Rippenpullover</span></a>
+      <a class="spot" href="#hose" data-x=".332" data-y=".56"><span>Bundfaltenhose</span></a>
+      <a class="spot" href="#mantel" data-x=".5" data-y=".50"><span>Walkmantel</span></a>
+      <a class="spot" href="#schal" data-x=".668" data-y=".47"><span>Wollschal</span></a>
+    </div>
+
+    <nav class="thread" aria-label="Szenen">
+      <i class="run"></i>
+      <button type="button" data-go="0"><span>Mantel</span></button>
+      <button type="button" data-go="1"><span>Faden</span></button>
+      <button type="button" data-go="2"><span>Wald</span></button>
+      <button type="button" data-go="3"><span>Nebel</span></button>
+      <button type="button" data-go="4"><span>Laden</span></button>
+    </nav>
+  </div>
+</section>
+
+<section id="mantel" class="product" aria-labelledby="mantel-h">
+  <div class="turn" tabindex="0" role="img" aria-label="Walkmantel in 3D. Mit den Pfeiltasten links und rechts drehen.">
+    <img class="turn-still" src="media/k1-m.webp" alt="" width="860" height="860" loading="lazy">
+    <canvas></canvas>
+    <p class="turn-hint">Ziehen und drehen</p>
+  </div>
+  <form class="buy" data-add="mantel">
+    <h2 id="mantel-h">Walkmantel</h2>
+    <p class="price">489 €</p>
+    <fieldset class="colors">
+      <legend>Farbe: <b data-color-name>Vogelbeere</b></legend>
+      <label><input type="radio" name="farbe" value="Vogelbeere" checked><i class="c-rot"></i><span>Vogelbeere</span></label>
+      <label><input type="radio" name="farbe" value="Tanne"><i class="c-tanne"></i><span>Tanne</span></label>
+      <label><input type="radio" name="farbe" value="Schiefer"><i class="c-schiefer"></i><span>Schiefer</span></label>
+    </fieldset>
+    <fieldset class="sizes">
+      <legend>Größe</legend>
+      <label><input type="radio" name="groesse" value="34"><span>34</span></label>
+      <label><input type="radio" name="groesse" value="36"><span>36</span></label>
+      <label><input type="radio" name="groesse" value="38" checked><span>38</span></label>
+      <label><input type="radio" name="groesse" value="40"><span>40</span></label>
+      <label><input type="radio" name="groesse" value="42"><span>42</span></label>
+      <label><input type="radio" name="groesse" value="44"><span>44</span></label>
+    </fieldset>
+    <button class="btn wide" type="submit">In den Warenkorb</button>
+    <dl>
+      <div><dt>Stoff</dt><dd>Walk aus Schurwolle</dd></div>
+      <div><dt>Knöpfe</dt><dd>Horn, sechs Stück</dd></div>
+      <div><dt>Pflege</dt><dd>Auslüften, selten reinigen</dd></div>
+    </dl>
+  </form>
+</section>
+
+<section id="kollektion" class="hall" aria-labelledby="hall-h">
+  <h2 id="hall-h">Was darunter und darüber passt</h2>
+  <div class="row">
+    <article id="pullover">
+      <img src="media/p-pullover.webp" width="895" height="1120" loading="lazy" alt="Dunkelgrüner Rippenpullover mit hohem Kragen auf einem Holzbügel">
+      <h3>Rippenpullover</h3><p>179 €</p>
+      <button type="button" data-quick="pullover">In den Warenkorb<span class="vh">: Rippenpullover</span></button>
+    </article>
+    <article id="hose">
+      <img src="media/p-hose.webp" width="895" height="1120" loading="lazy" alt="Anthrazitfarbene Bundfaltenhose aus Wolle auf einem Klammerbügel">
+      <h3>Bundfaltenhose</h3><p>169 €</p>
+      <button type="button" data-quick="hose">In den Warenkorb<span class="vh">: Bundfaltenhose</span></button>
+    </article>
+    <article id="schal">
+      <img src="media/p-schal.webp" width="895" height="1120" loading="lazy" alt="Hellgrauer Wollschal mit kurzen Fransen über einem Holzbügel">
+      <h3>Wollschal</h3><p>89 €</p>
+      <button type="button" data-quick="schal">In den Warenkorb<span class="vh">: Wollschal</span></button>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="maker">
+  <h2>Fadenlauf gibt es nicht. Diese Website schon.</h2>
+  <div>
+    <p>AKRK Webs hat den Laden als Beispiel gebaut: fünf Szenen, die Ihr Scrollen steuert, ein Mantel in 3D und ein Warenkorb. Für Ihr Geschäft entsteht das mit Ihren eigenen Produkten.</p>
+    <a class="btn" href="https://akrkwebs.de/anfrage">Eigene Szenen anfragen</a>
+    <p class="small">Konzept-Demo. Marke, Artikel und Preise sind erfunden, ein Kauf ist nicht möglich. Bilder, Film und 3D-Modell wurden mit KI erzeugt. <a href="https://akrkwebs.de/impressum">Impressum</a> <a href="https://akrkwebs.de/datenschutz">Datenschutz</a></p>
+  </div>
+</footer>
+
+<dialog class="drawer" aria-labelledby="bag-h">
+  <div class="drawer-head"><h2 id="bag-h">Warenkorb</h2><button type="button" data-close-bag>Schließen</button></div>
+  <ul data-lines></ul>
+  <p class="empty" data-empty>Noch leer. Der Mantel hängt gleich nebenan.</p>
+  <div class="sum" data-sum hidden><span>Summe</span><b data-total></b></div>
+  <p class="end" data-end hidden>Hier endet die Demo. In Ihrem Shop folgt an dieser Stelle die Kasse.</p>
+</dialog>
+</body>
+</html>
