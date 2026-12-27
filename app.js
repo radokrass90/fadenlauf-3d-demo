@@ -17,6 +17,7 @@ function build() {
   stills = [1, 2, 3, 4, 5].map((n, i) => {
     const img = new Image();
     img.alt = ''; img.src = `media/k${n}${suffix}.webp`; if (i) img.loading = 'lazy';
+    img.onerror = () => { img.onerror = () => { img.hidden = true; }; setTimeout(() => { img.src += '?2'; }, 800); };   // abgerissene Verbindung: einmal neu laden
     picture.append(img); return img;
   });
   /* Zwei Rollen: vorwärts und rückwärts. So läuft der Film in beide Richtungen als echtes Video. */
